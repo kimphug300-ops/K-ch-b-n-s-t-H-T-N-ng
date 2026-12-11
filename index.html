@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MYSTERY ROOM — Chuyến Đi Định Mệnh Bên Hồ Tà Năng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0a0d;
+      --bg-elevated: #151118;
+      --card: #1b1620;
+      --card-2: #231c29;
+      --ink: #f4efe6;
+      --muted: #b7aca0;
+      --gold: #dfb163;
+      --gold-soft: rgba(223, 177, 99, 0.14);
+      --gold-border: rgba(223, 177, 99, 0.35);
+      --burgundy: #7c2432;
+      --burgundy-bright: #a63245;
+      --green: #38a169;
+      --amber: #d69e2e;
+      --border: #342b3c;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(124, 36, 50, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(223, 177, 99, 0.13), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+
+    .font-story {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(14, 11, 16, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--burgundy), #3c121b);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 14px rgba(124, 36, 50, 0.45);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--gold-border);
+      background: var(--card-2);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e3b76b, #b68436);
+      color: #161008;
+      border-color: #f0c982;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--burgundy-bright), var(--burgundy));
+      color: #fff;
+      border-color: rgba(255, 190, 200, 0.25);
+    }
+
+    .btn-active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .gm-banner {
+      background: linear-gradient(135deg, rgba(124, 36, 50, 0.28), rgba(27, 22, 32, 0.95));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gm-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .gm-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.42;
+      color: #fbf7ef;
+      font-style: italic;
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stat-val.gold {
+      color: var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 0 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-seats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .seat-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seat-card.mine {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(223, 177, 99, 0.35);
+    }
+
+    .seat-role {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .seat-archetype {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .pill.ready {
+      background: rgba(56, 161, 105, 0.2);
+      color: #68d391;
+    }
+
+    .pill.host {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #120e16;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .chat-box {
+      height: 290px;
+      overflow-y: auto;
+      background: #120e16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .msg.system {
+      background: rgba(223, 177, 99, 0.1);
+      border-color: rgba(223, 177, 99, 0.28);
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .msg-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .clue-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .clue-card.locked {
+      opacity: 0.65;
+      border-style: dashed;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e1724;
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--amber);
+    }
+
+    .sync-dot.online {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .sync-dot.local {
+      background: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">TN</div>
+      <div>
+        <div class="brand-title">MYSTERY ROOM</div>
+        <div class="brand-sub">Hồ Tà Năng · 7 Người Chơi</div>
+      </div>
+    </div>
+
+    <div class="controls-top">
+      <button id="btnMusic" class="btn" type="button" onclick="toggleMusic()">🎵 Nhạc Nền: Tắt</button>
+      <button id="btnVoice" class="btn btn-active" type="button" onclick="toggleVoice()">🎙️ Giọng GM: Bật</button>
+      <button id="btnReplayGM" class="btn" type="button" onclick="speakGM(state.gmLine, true)">🔊 Đọc Lại</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="gm-banner">
+      <div class="gm-header">
+        <span class="gm-tag">🕯️ Quản Trò Tà Năng · <span id="gmPhaseLabel">Sảnh Chờ</span></span>
+        <span class="pill" id="syncBadge">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Đang khởi tạo...</span>
+        </span>
+      </div>
+      <div class="gm-text" id="gmText">
+        Sương mù phủ kín mặt Hồ Tà Năng lúc chạng vạng. Căn nhà gỗ bên bờ hồ đã khóa trái, và Hoàng Minh Triết không còn thở nữa...
+      </div>
+    </section>
+
+    <section class="status-strip">
+      <div class="stat-box">
+        <div class="stat-label">Mã Phòng</div>
+        <div class="stat-val gold" id="statRoom">TANANG</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Vòng Hiện Tại</div>
+        <div class="stat-val" id="statRound">Sảnh Chờ</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Đồng Hồ Vòng</div>
+        <div class="stat-val gold" id="statTimer">10:00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Đã Sẵn Sàng / Nhận Vai</div>
+        <div class="stat-val" id="statReady">0 / 7</div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Điều hướng trò chơi">
+      <button class="tab-btn active" data-tab="lobby" onclick="switchTab('lobby')">1. Phòng & Ghế (7)</button>
+      <button class="tab-btn" data-tab="role" onclick="switchTab('role')">2. Vai Của Tôi</button>
+      <button class="tab-btn" data-tab="clues" onclick="switchTab('clues')">3. Chứng Cứ & Bản Đồ</button>
+      <button class="tab-btn" data-tab="chat" onclick="switchTab('chat')">4. Thảo Luận Chung</button>
+      <button class="tab-btn" data-tab="vote" onclick="switchTab('vote')">5. Bỏ Phiếu & Phán Quyết</button>
+      <button class="tab-btn" data-tab="setup" onclick="switchTab('setup')">⚙️ Đồng Bộ Nhiều Máy</button>
+    </nav>
+
+    <!-- TAB 1: PHÒNG & GHẾ -->
+    <section id="panel-lobby" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Vào Hoặc Tạo Phòng Chơi Chung</h3>
+          <p class="muted">
+            Bạn bè ở các điện thoại khác nhau nhập <strong>cùng một Mã Phòng</strong> và bật đồng bộ Supabase ở tab thứ 6 để thấy chung phòng, chat và chuyển vòng thật.
+          </p>
+          <div class="row-actions">
+            <div style="flex: 1; min-width: 140px;">
+              <label class="muted" style="display:block; margin-bottom:4px;">Tên hiển thị của bạn</label>
+              <input id="inputPlayerName" type="text" placeholder="VD: Phụng" maxlength="24" />
+            </div>
+            <div style="flex: 1; min-width: 130px;">
+              <label class="muted" style="display:block; margin-bottom:4px;">Mã phòng</label>
+              <input id="inputRoomCode" type="text" value="TANANG" maxlength="12" style="text-transform:uppercase;" />
+            </div>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-gold" type="button" onclick="joinOrCreateRoom(false)">Vào Phòng Này</button>
+            <button class="btn" type="button" onclick="joinOrCreateRoom(true)">🎲 Tạo Mã Phòng Mới</button>
+            <button class="btn" type="button" onclick="copyInviteLink()">📋 Copy Link Mời</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Bảng Điều Khiển Quản Trò (GM)</h3>
+          <p class="muted">
+            Chuyển vòng sẽ tự mở khóa chứng cứ tương ứng, đặt lại đồng hồ đếm ngược và phát lời dẫn truyện mới.
+          </p>
+          <div class="row-actions">
+            <button class="btn btn-gold" type="button" onclick="setRound('lobby', 'Sảnh Chờ', 600, 'Chào mừng 7 vị khách đến căn nhà gỗ bên Hồ Tà Năng. Hãy chọn nhân vật và bấm Sẵn Sàng nhé.')">Sảnh Chờ</button>
+            <button class="btn btn-crimson" type="button" onclick="setRound('round1', 'Vòng 1: Khám Phá', 600, 'Vòng 1 bắt đầu. Đêm xuống bên Hồ Tà Năng, mọi người cùng rà soát hiện trường và lời khai đầu tiên.')">Mở Vòng 1</button>
+            <button class="btn btn-crimson" type="button" onclick="setRound('round2', 'Vòng 2: Truy Vấn', 600, 'Vòng 2 mở ra. Những bí mật chôn giấu quanh cái chết của Hoàng Minh Triết bắt đầu lộ diện.')">Mở Vòng 2</button>
+            <button class="btn btn-crimson" type="button" onclick="setRound('round3', 'Vòng 3: Bỏ Phiếu', 420, 'Vòng 3 quyết định. Đã đến lúc ghép nối toàn bộ manh mối và chỉ ra kẻ đứng sau bi kịch.')">Mở Vòng 3</button>
+          </div>
+          <div class="row-actions">
+            <button class="btn" type="button" id="btnTimerToggle" onclick="toggleTimer()">▶️ Chạy Đồng Hồ</button>
+            <button class="btn" type="button" onclick="toggleMyReady()">✅ Tôi Đã Sẵn Sàng</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Danh Sách 7 Nhân Vật Trong Căn Nhà Gỗ</h3>
+        <div id="seatsGrid" class="grid-seats"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VAI CỦA TÔI -->
+    <section id="panel-role" class="panel">
+      <div id="myRoleCard" class="card">
+        <h3 class="card-title">Bạn Chưa Nhận Nhân Vật</h3>
+        <p class="muted">Hãy sang tab <strong>1. Phòng & Ghế</strong> và bấm <strong>Nhận Vai Này</strong> trên một ghế để xem hồ sơ bí mật của riêng bạn.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHỨNG CỨ & BẢN ĐỒ -->
+    <section id="panel-clues" class="panel">
+      <div class="card">
+        <h3 class="card-title">Sơ Đồ Khu Nhà Gỗ Bên Hồ Tà Năng</h3>
+        <p class="muted">
+          • <strong>Phòng Khách & Lò Sưởi:</strong> Nơi phát hiện Hoàng Minh Triết gục ngã gần ly rượu vang.<br>
+          • <strong>Hành Lang & Tủ Thuốc:</strong> Lối dẫn tới các phòng ngủ, có dấu vết giày ướt và lọ thuốc lạ.<br>
+          • <strong>Bến Thuyền & Bờ Hồ Tà Năng:</strong> Chiếc xuồng nhỏ cột lỏng lẻo giữa sương đêm dày đặc.<br>
+          • <strong>Phòng Làm Việc:</strong> Lưu giữ sổ ghi chép, hợp đồng và các mẩu thư chưa gửi.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Hệ Thống Chứng Cứ Theo Từng Vòng</h3>
+        <div id="cluesGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: THẢO LUẬN CHUNG -->
+    <section id="panel-chat" class="panel">
+      <div class="card">
+        <h3 class="card-title">Kênh Thảo Luận Phòng Chơi</h3>
+        <div id="chatBox" class="chat-box"></div>
+        <div class="row-actions">
+          <input id="chatInput" type="text" placeholder="Nhập lời biện hộ, chất vấn hoặc suy đoán..." onkeydown="if(event.key==='Enter') sendChat()" style="flex:1;" />
+          <button class="btn btn-gold" type="button" onclick="sendChat()">Gửi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BỎ PHIẾU & PHÁN QUYẾT -->
+    <section id="panel-vote" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Bỏ Phiếu Kín Chỉ Định Hung Thủ</h3>
+          <p class="muted">Chọn người bạn nghi ngờ nhất đứng sau cái chết của <strong>Hoàng Minh Triết</strong>.</p>
+          <select id="voteSelect" style="margin-top:8px;"></select>
+          <div class="row-actions">
+            <button class="btn btn-crimson" type="button" onclick="submitVote()">🗳️ Xác Nhận Bỏ Phiếu</button>
+            <button class="btn" type="button" onclick="revealVoteResult()">⚖️ Công Bố Kết Quả</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Kết Quả Bỏ Phiếu & Chân Tướng</h3>
+          <div id="voteResultBox" class="muted">Chưa có phiếu bầu nào được tổng kết.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ĐỒNG BỘ NHIỀU MÁY (SUPABASE) -->
+    <section id="panel-setup" class="panel">
+      <div class="card">
+        <h3 class="card-title">Kết Nối Supabase Để 7 Máy Chơi Chung 1 Phòng Thật</h3>
+        <p class="muted">
+          1. Vào <strong>supabase.com</strong> → tạo project miễn phí.<br>
+          2. Vào <strong>SQL Editor</strong> → chạy đoạn lệnh tạo bảng dưới đây 1 lần.<br>
+          3. Vào <strong>Project Settings → API</strong> → dán <strong>Project URL</strong> và <strong>anon public key</strong> vào ô dưới (hoặc dán thẳng vào đầu thẻ <code>&lt;script&gt;</code> trong file <code>index.html</code>).
+        </p>
+
+        <pre style="background:#110d15; border:1px solid var(--border); padding:12px; border-radius:12px; font-size:12px; overflow-x:auto; color:#e6dcc8;">create table if not exists mystery_rooms (
+  room_code text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table mystery_rooms enable row level security;
+create policy "allow_all_mystery_rooms" on mystery_rooms
+  for all using (true) with check (true);</pre>
+
+        <div class="row-actions">
+          <div style="flex:1; min-width:220px;">
+            <label class="muted" style="display:block; margin-bottom:4px;">Supabase Project URL</label>
+            <input id="cfgSupabaseUrl" type="text" placeholder="https://xxxx.supabase.co" />
+          </div>
+          <div style="flex:1; min-width:220px;">
+            <label class="muted" style="display:block; margin-bottom:4px;">Supabase Anon Public Key</label>
+            <input id="cfgSupabaseKey" type="text" placeholder="eyJhbGciOi..." />
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-gold" type="button" onclick="saveSupabaseConfig()">💾 Lưu & Kết Nối Supabase</button>
+          <button class="btn" type="button" onclick="clearSupabaseConfig()">Dùng Chế Độ Nội Bộ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Có thể dán trực tiếp URL & Anon Key của Supabase vào 2 dòng dưới để dùng cố định cho mọi người:
+    const DEFAULT_SUPABASE_URL = "";
+    const DEFAULT_SUPABASE_ANON_KEY = "";
+
+    const CHARACTERS = [
+      {
+        id: "ngoc_anh",
+        name: "Lê Ngọc Ánh",
+        archetype: "Nhiếp ảnh gia tự do · Khách mời bên hồ",
+        secret: "Bạn chụp được khoảnh khắc Hoàng Minh Triết tranh cãi gay gắt với Ngô Quốc Tuấn gần bến thuyền lúc 21h15, nhưng lại xóa bức ảnh đó trước khi mọi người kiểm tra máy.",
+        goal: "Che giấu lý do bạn có mặt gần bến thuyền và tìm ra hung thủ thật sự."
+      },
+      {
+        id: "quoc_tuan",
+        name: "Ngô Quốc Tuấn",
+        archetype: "Đối tác kinh doanh · Người quen cũ của nạn nhân",
+        secret: "Khoản đầu tư chung đang đứng trước nguy cơ đổ bể vì Hoàng Minh Triết muốn rút vốn đơn phương. Bạn từng có xích mích lớn với Triết trước chuyến đi.",
+        goal: "Bảo vệ vỏ bọc ngoại phạm của mình và lái sự nghi ngờ sang người khác."
+      },
+      {
+        id: "minh_chau",
+        name: "Trần Minh Châu",
+        archetype: "Dược sĩ · Người bạn đồng hành trầm lặng",
+        secret: "Trong túi hành lý của bạn có một lọ thuốc an thần liều cao trùng khớp với dấu vết trong ly nước ở khu bếp.",
+        goal: "Giải thích nguồn gốc lọ thuốc và làm rõ ai đã tiếp cận nó."
+      },
+      {
+        id: "gia_huy",
+        name: "Phạm Gia Huy",
+        archetype: "Kỹ sư âm thanh · Người dựng lịch trình",
+        secret: "Bạn biết rõ hệ thống khóa và đèn ngoài sân nhà gỗ hoạt động thế nào, đồng thời nghe thấy tiếng bước chân vội vã lúc nửa đêm.",
+        goal: "Ghép nối mốc thời gian các tiếng động để vạch trần lời nói dối."
+      },
+      {
+        id: "thao_vy",
+        name: "Đỗ Thảo Vy",
+        archetype: "Nhà báo điều tra · Người mang theo sổ tay",
+        secret: "Bạn tới Tà Năng không chỉ để nghỉ dưỡng mà còn điều tra một hồ sơ mờ ám liên quan đến nạn nhân.",
+        goal: "Thu thập đủ chứng cứ ở Vòng 2 và Vòng 3 để lật tẩy chân tướng."
+      },
+      {
+        id: "duc_thinh",
+        name: "Vũ Đức Thịnh",
+        archetype: "Quản lý khu nghỉ dưỡng · Người giữ chìa khóa dự phòng",
+        secret: "Bạn biết căn nhà gỗ có lối phụ dẫn ra bờ hồ và từng nhận một cuộc gọi khẩn cấp trước khi án mạng xảy ra.",
+        goal: "Giữ bí mật cuộc gọi riêng tư và hỗ trợ nhóm tìm ra sự thật."
+      },
+      {
+        id: "khanh_linh",
+        name: "Bùi Khánh Linh",
+        archetype: "Họa sĩ · Em họ xa của nạn nhân",
+        secret: "Bạn từng đọc được bức thư tay viết dở của Hoàng Minh Triết nhắc tới một khoản nợ lớn và một lời đe dọa.",
+        goal: "Làm sáng tỏ nội dung bức thư và bảo vệ bản thân trước các nghi vấn."
+      }
+    ];
+
+    const CLUES = [
+      {
+        id: "c1",
+        round: "round1",
+        roundLabel: "Vòng 1",
+        title: "Ly Rượu & Mùi Hạnh Nhân Nhẹ",
+        location: "Phòng Khách",
+        detail: "Trên bàn gỗ cạnh ghế bành còn sót lại một ly rượu vang. Cặn dưới đáy ly có phản ứng lạ khi tiếp xúc với dung dịch thử."
+      },
+      {
+        id: "c2",
+        round: "round1",
+        roundLabel: "Vòng 1",
+        title: "Dấu Giày Dính Bùn Đỏ Bên Bậc Cửa",
+        location: "Hành Lang",
+        detail: "In rõ trên nền gạch sát cửa sau. Kích thước giày thuộc cỡ phổ thông, bước đi vội vã hướng về phía bến thuyền."
+      },
+      {
+        id: "c3",
+        round: "round2",
+        roundLabel: "Vòng 2",
+        title: "Mẩu Giấy Bị Xé Dở Trong Sọt Rác",
+        location: "Phòng Làm Việc",
+        detail: "Có nét chữ viết vội nhắc tới 'thỏa thuận im lặng' và một cái hẹn lúc 21h30 bên bờ hồ."
+      },
+      {
+        id: "c4",
+        round: "round2",
+        roundLabel: "Vòng 2",
+        title: "Nhật Ký Cuộc Gọi Lúc 21h22",
+        location: "Bến Thuyền",
+        detail: "Một cuộc gọi ngắn kéo dài 48 giây diễn ra ngay trước khi sương mù dày đặc bao phủ mặt hồ."
+      },
+      {
+        id: "c5",
+        round: "round3",
+        roundLabel: "Vòng 3",
+        title: "Khăn Choàng Dính Vệt Sơn & Tro Tàn",
+        location: "Lò Sưởi",
+        detail: "Mảnh vải bị cháy sém một góc nhưng vẫn giữ lại chi tiết nhận diện quan trọng liên quan tới người có mặt tại hiện trường."
+      },
+      {
+        id: "c6",
+        round: "round3",
+        roundLabel: "Vòng 3",
+        title: "Chìa Khóa Phụ Trên Bệ Cửa Sổ",
+        location: "Phòng Làm Việc",
+        detail: "Chìa khóa mở cửa hông không nằm ở móc treo cố định mà xuất hiện ở vị trí bất thường."
+      }
+    ];
+
+    const clientId = "p_" + Math.random().toString(36).slice(2, 9);
+    const localChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("mystery_tanang_v2") : null;
+
+    let state = {
+      roomCode: "TANANG",
+      round: "lobby",
+      roundLabel: "Sảnh Chờ",
+      secondsLeft: 600,
+      timerRunning: false,
+      gmLine: "Sương mù phủ kín mặt Hồ Tà Năng lúc chạng vạng. Căn nhà gỗ bên bờ hồ đã khóa trái, và Hoàng Minh Triết không còn thở nữa...",
+      seats: {}, // roleId -> { clientId, name, ready }
+      messages: [
+        { id: "m1", sender: "Quản Trò", text: "Chào mừng tới Hồ Tà Năng. Hãy chọn nhân vật của bạn để bắt đầu.", system: true, time: nowTime() }
+      ],
+      votes: {}, // voterClientId -> targetRoleId
+      votesRevealed: false
+    };
+
+    let myProfile = {
+      name: localStorage.getItem("mr_name") || "",
+      roleId: localStorage.getItem("mr_role") || ""
+    };
+
+    let supaConfig = {
+      url: localStorage.getItem("mr_supa_url") || DEFAULT_SUPABASE_URL,
+      key: localStorage.getItem("mr_supa_key") || DEFAULT_SUPABASE_ANON_KEY
+    };
+
+    let musicEnabled = false;
+    let voiceEnabled = true;
+    let audioCtx = null;
+    let musicInterval = null;
+    let pollInterval = null;
+
+    function nowTime() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 5);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + tabName);
+      });
+      if (tabName === "role") renderMyRole();
+      if (tabName === "clues") renderClues();
+      if (tabName === "vote") renderVoteTab();
+    }
+
+    // --- NHẠC NỀN DARK ACADEMIA ---
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      const btn = document.getElementById("btnMusic");
+      if (musicEnabled) {
+        startMusic();
+        btn.textContent = "🎵 Nhạc Nền: Bật";
+        btn.classList.add("btn-active");
+        showToast("Đã bật nhạc nền huyền bí");
+      } else {
+        stopMusic();
+        btn.textContent = "🎵 Nhạc Nền: Tắt";
+        btn.classList.remove("btn-active");
+      }
+    }
+
+    function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      stopMusic();
+      const chords = [
+        [146.83, 220.00, 261.63], // Dm
+        [130.81, 196.00, 246.94], // C
+        [116.54, 174.61, 220.00], // Bb
+        [110.00, 164.81, 207.65]  // A7sus/dim feel
+      ];
+      let step = 0;
+
+      const playChord = () => {
+        if (!musicEnabled || !audioCtx) return;
+        const freqs = chords[step % chords.length];
+        step++;
+        const now = audioCtx.currentTime;
+
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = idx === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.03, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.7);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.8);
+        });
+      };
+
+      playChord();
+      musicInterval = setInterval(playChord, 2800);
+    }
+
+    function stopMusic() {
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+    }
+
+    // --- GIỌNG QUẢN TRÒ BỚT KHÔ KHAN ---
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById("btnVoice");
+      btn.textContent = voiceEnabled ? "🎙️ Giọng GM: Bật" : "🎙️ Giọng GM: Tắt";
+      btn.classList.toggle("btn-active", voiceEnabled);
+      if (!voiceEnabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakGM(text, force = false) {
+      if (!text) return;
+      state.gmLine = text;
+      document.getElementById("gmText").textContent = text;
+
+      if (!voiceEnabled && !force) return;
+      if (!("speechSynthesis" in window)) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const chunks = text
+          .split(/(?<=[.!?…])\s+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const voices = window.speechSynthesis.getVoices();
+        const viVoice = voices.find(v => /vi/i.test(v.lang));
+
+        chunks.forEach((chunk, index) => {
+          const utter = new SpeechSynthesisUtterance(chunk);
+          if (viVoice) utter.voice = viVoice;
+          utter.lang = "vi-VN";
+          utter.rate = index === 0 ? 0.9 : 0.94;
+          utter.pitch = index % 2 === 0 ? 0.88 : 0.95;
+          utter.volume = 0.95;
+          window.speechSynthesis.speak(utter);
+        });
+      } catch (e) {
+        // Bỏ qua nếu thiết bị chặn TTS
+      }
+    }
+
+    // --- ĐỒNG BỘ SUPABASE & NỘI BỘ ---
+    function hasSupabase() {
+      return Boolean(supaConfig.url && supaConfig.key);
+    }
+
+    function updateSyncBadge() {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      if (hasSupabase()) {
+        dot.className = "sync-dot online";
+        txt.textContent = "Đa máy (Supabase)";
+      } else {
+        dot.className = "sync-dot local";
+        txt.textContent = "Nội bộ / Chờ Supabase";
+      }
+    }
+
+    function saveSupabaseConfig() {
+      const url = document.getElementById("cfgSupabaseUrl").value.trim().replace(/\/+$/, "");
+      const key = document.getElementById("cfgSupabaseKey").value.trim();
+      if (!url || !key) {
+        showToast("Hãy nhập đủ Project URL và Anon Public Key");
+        return;
+      }
+      supaConfig = { url, key };
+      localStorage.setItem("mr_supa_url", url);
+      localStorage.setItem("mr_supa_key", key);
+      updateSyncBadge();
+      pushState(true);
+      showToast("Đã lưu cấu hình Supabase");
+    }
+
+    function clearSupabaseConfig() {
+      supaConfig = { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
+      localStorage.removeItem("mr_supa_url");
+      localStorage.removeItem("mr_supa_key");
+      document.getElementById("cfgSupabaseUrl").value = "";
+      document.getElementById("cfgSupabaseKey").value = "";
+      updateSyncBadge();
+      showToast("Đã chuyển về chế độ nội bộ");
+    }
+
+    async function pushState(forceInsert = false) {
+      const code = state.roomCode;
+      localStorage.setItem("mr_room_" + code, JSON.stringify(state));
+      if (localChannel) {
+        localChannel.postMessage({ type: "sync", roomCode: code, payload: state });
+      }
+      if (!hasSupabase()) return;
+
+      try {
+        const endpoint = `${supaConfig.url}/rest/v1/mystery_rooms?on_conflict=room_code`;
+        await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": supaConfig.key,
+            "Authorization": `Bearer ${supaConfig.key}`,
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify({
+            room_code: code,
+            payload: state,
+            updated_at: new Date().toISOString()
+          })
+        });
+      } catch (e) {
+        if (forceInsert) showToast("Chưa gửi được lên Supabase, kiểm tra lại URL/Key hoặc bảng");
+      }
+    }
+
+    async function pullState() {
+      const code = state.roomCode;
+      if (hasSupabase()) {
+        try {
+          const url = `${supaConfig.url}/rest/v1/mystery_rooms?room_code=eq.${encodeURIComponent(code)}&select=payload`;
+          const res = await fetch(url, {
+            headers: {
+              "apikey": supaConfig.key,
+              "Authorization": `Bearer ${supaConfig.key}`
+            }
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows[0] && rows[0].payload) {
+              const prevGm = state.gmLine;
+              state = { ...state, ...rows[0].payload };
+              renderAll();
+              if (state.gmLine && state.gmLine !== prevGm) {
+                speakGM(state.gmLine);
+              }
+              return;
+            }
+          }
+        } catch (e) {
+          // Fallback đọc local
+        }
+      }
+
+      const raw = localStorage.getItem("mr_room_" + code);
+      if (raw) {
+        try {
+          state = { ...state, ...JSON.parse(raw) };
+          renderAll();
+        } catch (e) {}
+      }
+    }
+
+    if (localChannel) {
+      localChannel.onmessage = (ev) => {
+        if (ev.data && ev.data.type === "sync" && ev.data.roomCode === state.roomCode) {
+          const prevGm = state.gmLine;
+          state = { ...state, ...ev.data.payload };
+          renderAll();
+          if (state.gmLine && state.gmLine !== prevGm) {
+            speakGM(state.gmLine);
+          }
+        }
+      };
+    }
+
+    // --- THAO TÁC PHÒNG & NHÂN VẬT ---
+    function joinOrCreateRoom(generateNew) {
+      const nameInput = document.getElementById("inputPlayerName").value.trim();
+      if (nameInput) {
+        myProfile.name = nameInput;
+        localStorage.setItem("mr_name", nameInput);
+      } else if (!myProfile.name) {
+        myProfile.name = "Người Chơi " + clientId.slice(-3).toUpperCase();
+        document.getElementById("inputPlayerName").value = myProfile.name;
+        localStorage.setItem("mr_name", myProfile.name);
+      }
+
+      let code = document.getElementById("inputRoomCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (generateNew || !code) {
+        code = "TN" + Math.floor(100 + Math.random() * 900);
+        document.getElementById("inputRoomCode").value = code;
+      }
+
+      state.roomCode = code;
+      const existingLocal = localStorage.getItem("mr_room_" + code);
+      if (!existingLocal && !hasSupabase()) {
+        state = {
+          roomCode: code,
+          round: "lobby",
+          roundLabel: "Sảnh Chờ",
+          secondsLeft: 600,
+          timerRunning: false,
+          gmLine: `Phòng ${code} đã mở bên Hồ Tà Năng. Mời các thành viên chọn nhân vật và sẵn sàng.`,
+          seats: {},
+          messages: [
+            { id: "m_" + Date.now(), sender: "Quản Trò", text: `Phòng ${code} được tạo bởi ${myProfile.name}.`, system: true, time: nowTime() }
+          ],
+          votes: {},
+          votesRevealed: false
+        };
+      }
+
+      pullState().then(() => {
+        pushState(true);
+        renderAll();
+        showToast(`Đã vào phòng ${code}`);
+      });
+    }
+
+    function claimRole(roleId) {
+      const name = (document.getElementById("inputPlayerName").value.trim() || myProfile.name || "Người Chơi").trim();
+      myProfile.name = name;
+      localStorage.setItem("mr_name", name);
+
+      const currentSeat = state.seats[roleId];
+      if (currentSeat && currentSeat.clientId !== clientId) {
+        showToast(`Vai này đang do ${currentSeat.name} giữ`);
+        return;
+      }
+
+      // Giải phóng ghế cũ nếu người này đang ngồi ghế khác
+      Object.keys(state.seats).forEach(k => {
+        if (state.seats[k].clientId === clientId) {
+          delete state.seats[k];
+        }
+      });
+
+      state.seats[roleId] = {
+        clientId,
+        name,
+        ready: false
+      };
+      myProfile.roleId = roleId;
+      localStorage.setItem("mr_role", roleId);
+
+      const roleObj = CHARACTERS.find(c => c.id === roleId);
+      state.messages.push({
+        id: "m_" + Date.now(),
+        sender: "Quản Trò",
+        text: `${name} đã nhận vai ${roleObj ? roleObj.name : roleId}.`,
+        system: true,
+        time: nowTime()
+      });
+
+      pushState();
+      renderAll();
+      showToast(`Bạn đã nhận vai ${roleObj.name}`);
+    }
+
+    function toggleMyReady() {
+      const seatKey = Object.keys(state.seats).find(k => state.seats[k].clientId === clientId);
+      if (!seatKey) {
+        showToast("Hãy nhận một nhân vật trước khi bấm Sẵn Sàng");
+        return;
+      }
+      state.seats[seatKey].ready = !state.seats[seatKey].ready;
+      pushState();
+      renderAll();
+    }
+
+    function setRound(roundKey, label, seconds, line) {
+      state.round = roundKey;
+      state.roundLabel = label;
+      state.secondsLeft = seconds;
+      state.timerRunning = false;
+      state.gmLine = line;
+      state.messages.push({
+        id: "m_" + Date.now(),
+        sender: "Quản Trò",
+        text: `${label}: ${line}`,
+        system: true,
+        time: nowTime()
+      });
+      pushState();
+      renderAll();
+      speakGM(line, true);
+    }
+
+    function toggleTimer() {
+      state.timerRunning = !state.timerRunning;
+      pushState();
+      renderAll();
+    }
+
+    setInterval(() => {
+      if (state.timerRunning && state.secondsLeft > 0) {
+        state.secondsLeft -= 1;
+        renderStats();
+        if (state.secondsLeft === 0) {
+          state.timerRunning = false;
+          const endLine = `Hết thời gian cho ${state.roundLabel}! Mọi người dừng thảo luận và chuẩn bị bước tiếp theo.`;
+          speakGM(endLine, true);
+          pushState();
+        }
+      }
+    }, 1000);
+
+    // --- CHAT ---
+    function sendChat() {
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const seatKey = Object.keys(state.seats).find(k => state.seats[k].clientId === clientId);
+      const roleObj = seatKey ? CHARACTERS.find(c => c.id === seatKey) : null;
+      const senderName = roleObj
+        ? `${myProfile.name || "Người chơi"} (${roleObj.name})`
+        : (myProfile.name || "Khách");
+
+      state.messages.push({
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        sender: senderName,
+        text,
+        system: false,
+        time: nowTime()
+      });
+
+      inp.value = "";
+      pushState();
+      renderChat();
+    }
+
+    // --- BỎ PHIẾU ---
+    function submitVote() {
+      const targetId = document.getElementById("voteSelect").value;
+      if (!targetId) return;
+      state.votes[clientId] = targetId;
+      pushState();
+      renderVoteTab();
+      showToast("Đã ghi nhận phiếu bầu kín của bạn");
+    }
+
+    function revealVoteResult() {
+      state.votesRevealed = true;
+      pushState();
+      renderVoteTab();
+    }
+
+    function copyInviteLink() {
+      const baseUrl = window.location.href.split("?")[0];
+      const invite = `${baseUrl}?room=${encodeURIComponent(state.roomCode)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(invite).then(() => {
+          showToast("Đã sao chép link mời phòng " + state.roomCode);
+        }).catch(() => {
+          showToast("Link: " + invite);
+        });
+      } else {
+        showToast("Link: " + invite);
+      }
+    }
+
+    // --- RENDER GIAO DIỆN ---
+    function renderStats() {
+      document.getElementById("statRoom").textContent = state.roomCode;
+      document.getElementById("statRound").textContent = state.roundLabel;
+      document.getElementById("gmPhaseLabel").textContent = state.roundLabel;
+      document.getElementById("gmText").textContent = state.gmLine;
+
+      const mins = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+      const secs = String(state.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("statTimer").textContent = `${mins}:${secs}`;
+
+      const takenCount = Object.keys(state.seats).length;
+      const readyCount = Object.values(state.seats).filter(s => s.ready).length;
+      document.getElementById("statReady").textContent = `${readyCount} sẵn sàng / ${takenCount} nhận vai`;
+
+      const tBtn = document.getElementById("btnTimerToggle");
+      if (tBtn) tBtn.textContent = state.timerRunning ? "⏸️ Tạm Dừng" : "▶️ Chạy Đồng Hồ";
+    }
+
+    function renderSeats() {
+      const grid = document.getElementById("seatsGrid");
+      grid.innerHTML = "";
+
+      CHARACTERS.forEach(char => {
+        const occ = state.seats[char.id];
+        const isMine = occ && occ.clientId === clientId;
+        const div = document.createElement("div");
+        div.className = "seat-card" + (isMine ? " mine" : "");
+
+        div.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div class="seat-role">${char.name}</div>
+              <span class="pill ${occ && occ.ready ? "ready" : ""}">
+                ${occ ? (occ.ready ? "Sẵn sàng" : "Đã vào") : "Trống"}
+              </span>
+            </div>
+            <div class="seat-archetype">${char.archetype}</div>
+            <div class="muted" style="margin-top:8px;">
+              ${occ ? `Người chơi: <strong>${occ.name}</strong>` : "Chưa có người chọn vai này"}
+            </div>
+          </div>
+          <div class="row-actions" style="margin-top:6px;">
+            ${
+              isMine
+                ? `<button class="btn btn-gold" type="button" onclick="switchTab('role')">Xem Hồ Sơ Bí Mật</button>`
+                : `<button class="btn ${occ ? "" : "btn-gold"}" type="button" ${occ ? "disabled" : ""} onclick="claimRole('${char.id}')">
+                    ${occ ? "Đã Có Người Chọn" : "Nhận Vai Này"}
+                  </button>`
+            }
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function renderMyRole() {
+      const box = document.getElementById("myRoleCard");
+      const mySeatKey = Object.keys(state.seats).find(k => state.seats[k].clientId === clientId);
+      const roleObj = mySeatKey ? CHARACTERS.find(c => c.id === mySeatKey) : null;
+
+      if (!roleObj) {
+        box.innerHTML = `
+          <h3 class="card-title">Bạn Chưa Nhận Nhân Vật</h3>
+          <p class="muted">Hãy sang tab <strong>1. Phòng & Ghế</strong> và bấm <strong>Nhận Vai Này</strong> để mở khóa bí mật nhân vật của bạn.</p>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <span class="gm-tag">🎭 Hồ Sơ Kín</span>
+        <h3 class="card-title" style="margin-top:10px; font-size:20px;">${roleObj.name}</h3>
+        <div class="seat-archetype" style="margin-bottom:12px;">${roleObj.archetype}</div>
+        <p class="muted" style="color:var(--ink); font-size:14px;"><strong>Bí mật của bạn:</strong> ${roleObj.secret}</p>
+        <p class="muted" style="margin-top:10px;"><strong>Mục tiêu trong ván:</strong> ${roleObj.goal}</p>
+      `;
+    }
+
+    function renderClues() {
+      const grid = document.getElementById("cluesGrid");
+      grid.innerHTML = "";
+      const unlockedRounds = new Set(["round1"]);
+      if (state.round === "round2") {
+        unlockedRounds.add("round2");
+      } else if (state.round === "round3") {
+        unlockedRounds.add("round2");
+        unlockedRounds.add("round3");
+      }
+
+      CLUES.forEach(c => {
+        const open = unlockedRounds.has(c.round);
+        const div = document.createElement("div");
+        div.className = "clue-card" + (open ? "" : " locked");
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="pill ${open ? "ready" : ""}">${c.roundLabel} · ${c.location}</span>
+            <span class="muted" style="font-size:11px;">${open ? "Đã mở khóa" : "Chưa tới vòng"}</span>
+          </div>
+          <h4 style="margin:8px 0 6px; color:var(--gold); font-size:15px;">${c.title}</h4>
+          <p class="muted" style="margin:0; color:${open ? "var(--ink)" : "var(--muted)"};">
+            ${open ? c.detail : "Manh mối này sẽ tự mở khi Quản Trò chuyển sang " + c.roundLabel + "."}
+          </p>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chatBox");
+      box.innerHTML = "";
+      state.messages.slice(-80).forEach(m => {
+        const div = document.createElement("div");
+        div.className = "msg" + (m.system ? " system" : "");
+        div.innerHTML = `
+          <div class="msg-meta">
+            <strong>${m.sender}</strong>
+            <span>${m.time || ""}</span>
+          </div>
+          <div>${m.text}</div>
+        `;
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderVoteTab() {
+      const sel = document.getElementById("voteSelect");
+      const currentChoice = state.votes[clientId] || CHARACTERS[0].id;
+      sel.innerHTML = CHARACTERS.map(c =>
+        `<option value="${c.id}" ${c.id === currentChoice ? "selected" : ""}>${c.name} — ${c.archetype}</option>`
+      ).join("");
+
+      const resBox = document.getElementById("voteResultBox");
+      const totalVotes = Object.keys(state.votes).length;
+
+      if (!state.votesRevealed) {
+        resBox.innerHTML = `Đã có <strong>${totalVotes}</strong> phiếu được gửi. Kết quả chi tiết sẽ hiển thị khi bấm <strong>Công Bố Kết Quả</strong>.`;
+        return;
+      }
+
+      const tally = {};
+      CHARACTERS.forEach(c => { tally[c.id] = 0; });
+      Object.values(state.votes).forEach(targetId => {
+        if (tally[targetId] !== undefined) tally[targetId] += 1;
+      });
+
+      const lines = CHARACTERS
+        .map(c => ({ name: c.name, count: tally[c.id] }))
+        .sort((a, b) => b.count - a.count)
+        .map(item => `<li><strong>${item.name}:</strong> ${item.count} phiếu</li>`)
+        .join("");
+
+      resBox.innerHTML = `
+        <p class="muted" style="color:var(--ink); margin-top:0;">Tổng số phiếu: <strong>${totalVotes}</strong></p>
+        <ul style="padding-left:18px; margin:8px 0 0; line-height:1.7;">${lines}</ul>
+      `;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderSeats();
+      renderMyRole();
+      renderClues();
+      renderChat();
+      renderVoteTab();
+    }
+
+    // --- KHỞI TẠO ---
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get("room");
+      if (roomParam) {
+        state.roomCode = roomParam.toUpperCase().replace(/[^A-Z0-9]/g, "") || "TANANG";
+      }
+
+      document.getElementById("inputPlayerName").value = myProfile.name;
+      document.getElementById("inputRoomCode").value = state.roomCode;
+      document.getElementById("cfgSupabaseUrl").value = supaConfig.url;
+      document.getElementById("cfgSupabaseKey").value = supaConfig.key;
+
+      updateSyncBadge();
+      renderAll();
+
+      // Kích hoạt nhạc nền nếu người dùng bấm tương tác đầu tiên và đã bật nhạc
+      document.addEventListener("pointerdown", () => {
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      }, { once: false });
+
+      pullState().then(() => pushState());
+      pollInterval = setInterval(pullState, 2500);
+    })();
+  </script>
+</body>
+</html>
